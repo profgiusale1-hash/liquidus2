@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>Diagramma di fase - Liquidus e Solidus</title>
+  <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+</head>
+<body>
+  <h2>Diagramma di fase (Liquidus e Solidus)</h2>
+  <div id="grafico" style="width:100%;max-width:900px;height:600px;"></div>
+
+  <script>
+    // Dati di esempio (modificabili)
+    var composizione = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
+    var liquidus     = [1100, 1080, 1060, 1045, 1030, 1020, 1015, 1010, 1005, 1003, 1000];
+    var solidus      = [1000, 995, 990, 985, 982, 980, 979, 978, 977, 976, 975];
+
+    var traceLiquidus = {
+      x: composizione,
+      y: liquidus,
+      mode: 'lines+markers',
+      name: 'Liquidus',
+      line: {color: 'red', width: 3}
+    };
+
+    var traceSolidus = {
+      x: composizione,
+      y: solidus,
+      mode: 'lines+markers',
+      name: 'Solidus',
+      line: {color: 'blue', width: 3}
+    };
+
+    var layout = {
+      title: 'Diagramma di fase binario',
+      xaxis: {title: 'Composizione (%)'},
+      yaxis: {title: 'Temperatura (°C)'}
+    };
+
+    Plotly.newPlot("grafico", [traceLiquidus, traceSolidus], layout);
+  </script>
+</body>
+</html>
